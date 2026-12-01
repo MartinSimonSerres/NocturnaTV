@@ -103,28 +103,16 @@ window.supabase.createClient(
 
 async function chargerStories(){
 
-console.log("Stories :", data);
-console.log("Erreur Stories :", error);
-    const { data } =
-    
-
-   
+    const { data, error } =
     await supabaseClient
         .from("stories")
         .select("*")
         .order("id", {
             ascending:false
-                
-const { data, error } =
-await supabaseClient
-    .from("stories")
-    .select("*")
-    .order("id", {
-        ascending:false
-    });
+        });
 
-console.log("Stories :", data);
-console.log("Erreur Stories :", error);
+    console.log("Stories :", data);
+    console.log("Erreur Stories :", error);
 
     let html = "";
 
@@ -155,24 +143,18 @@ console.log("Erreur Stories :", error);
         "stories"
     ).innerHTML = html;
 }
-
 async function chargerVideos(){
 
     const { data, error } =
-await supabaseClient
-    .from("videos")
-    .select("*");
-
-console.log("Videos :", data);
-console.log("Erreur Videos :", error);
-
-    const { data } =
     await supabaseClient
         .from("videos")
         .select("*")
         .order("id", {
             ascending:false
         });
+
+    console.log("Videos :", data);
+    console.log("Erreur Videos :", error);
 
     let html = "";
 
