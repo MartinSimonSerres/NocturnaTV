@@ -103,6 +103,14 @@ window.supabase.createClient(
 
 async function chargerStories(){
 
+    const { data, error } =
+await supabaseClient
+    .from("stories")
+    .select("*");
+
+console.log("Stories :", data);
+console.log("Erreur Stories :", error);
+
     const { data } =
     await supabaseClient
         .from("stories")
@@ -142,6 +150,14 @@ async function chargerStories(){
 }
 
 async function chargerVideos(){
+
+    const { data, error } =
+await supabaseClient
+    .from("videos")
+    .select("*");
+
+console.log("Videos :", data);
+console.log("Erreur Videos :", error);
 
     const { data } =
     await supabaseClient
