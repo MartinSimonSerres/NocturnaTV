@@ -103,21 +103,28 @@ window.supabase.createClient(
 
 async function chargerStories(){
 
-    const { data, error } =
-await supabaseClient
-    .from("stories")
-    .select("*");
-
 console.log("Stories :", data);
 console.log("Erreur Stories :", error);
-
     const { data } =
+    
+
+   
     await supabaseClient
         .from("stories")
         .select("*")
         .order("id", {
             ascending:false
-        });
+                
+const { data, error } =
+await supabaseClient
+    .from("stories")
+    .select("*")
+    .order("id", {
+        ascending:false
+    });
+
+console.log("Stories :", data);
+console.log("Erreur Stories :", error);
 
     let html = "";
 
