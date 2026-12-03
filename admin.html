@@ -139,7 +139,6 @@ console.log("Erreur admin :", error);
         .from("admins")
         .select("*")
         .eq("email", user.email)
-        .single();
 
     if(!admin){
 
