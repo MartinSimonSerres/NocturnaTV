@@ -134,13 +134,7 @@ console.log("Erreur admin :", error);
         return;
     }
 
-    const { data:admin } =
-    await supabaseClient
-        .from("admins")
-        .select("*")
-        .eq("email", user.email)
-
-    if(!admin){
+   if(!admin || admin.length === 0){
 
         document.body.innerHTML =
         "<h1 style='color:red;text-align:center;margin-top:50px;'>⛔ Accès refusé</h1>";
