@@ -111,7 +111,18 @@ async function verifierAdmin(){
     await supabaseClient.auth.getUser();
 
     const user =
-    userData.user;
+userData.user;
+
+console.log("Utilisateur :", user.email);
+
+const { data:admin, error } =
+await supabaseClient
+    .from("admins")
+    .select("*")
+    .eq("email", user.email);
+
+console.log("Admin trouvé :", admin);
+console.log("Erreur admin :", error);
 
     alert("Email connecté : " + user.email);
 
