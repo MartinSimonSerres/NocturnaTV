@@ -110,10 +110,17 @@ async function verifierAdmin(){
     } =
     await supabaseClient.auth.getUser();
 
-    const user =
+   const user =
 userData.user;
 
 console.log("Utilisateur :", user.email);
+
+const { data:admins } =
+await supabaseClient
+    .from("admins")
+    .select("*");
+
+console.log("Tous les admins :", admins);
 
 const { data:admin, error } =
 await supabaseClient
