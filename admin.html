@@ -278,6 +278,73 @@ async function supprimerVideo(id){
 
 chargerStories();
 chargerVideos();
+chargerCommentaires();
+
+    async function chargerCommentaires(){
+
+    const { data, error } =
+    await supabaseClient
+        .from("comments")
+        .select("*")
+        .order("id", {
+            ascending:false
+        });
+
+    if(error){
+
+        console.error(error);
+
+        return;
+    }
+
+    let html = "";
+
+    data.forEach(comment => {
+
+        html += `
+        <div class="card">
+
+            <p>
+                <strong>${comment.auteur}</strong>
+            </p>
+
+            <p>
+                ${comment.contenu}
+            </p>
+
+            <button
+            onclick="supprimerCommentaire(${comment.id})">
+                🗑 Supprimer
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "comments"
+    ).innerHTML = html;
+}
+
+async function supprimerCommentaire(id){
+
+    const confirmation =
+    confirm(
+    "Supprimer ce commentaire ?"
+    );
+
+    if(!confirmation){
+        return;
+    }
+
+    await supabaseClient
+        .from("comments")
+        .delete()
+        .eq("id", id);
+
+    chargerCommentaires();
+}
 
 </script>
 
